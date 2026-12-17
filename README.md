@@ -23,6 +23,11 @@ Read-only · no API key · no login · polite by design.
 > [!NOTE]
 > **Unofficial.** Not affiliated with, endorsed by, or supported by Adobe or Behance.
 
+> [!IMPORTANT]
+> **What to expect before you install.** Behance is reported to refuse plain automated requests, so the default backend will most likely answer `BLOCKED`. In practice the page reaches this server through **a browser on your machine**: either the experimental `browser` backend, or a page you saved yourself. See [When Behance says no](#when-behance-says-no).
+>
+> So what is the MCP server for? **MCP is how your assistant calls the tools; the browser is only how the page is fetched.** This server's own work is everything after the fetch: turning a Behance page into validated, structured JSON, at a polite pace. If your assistant already has a browser tool and you only need a quick look at one page, you may not need this. If you want the same clean fields every time, this is what it is for.
+
 ## Contents
 
 - [Why this exists](#why-this-exists)
@@ -81,6 +86,8 @@ npm install
 npm run build
 npm run smoke   # offline check: starts the server and calls the tools that need no network
 ```
+
+Then pick how pages get in: set `BEHANCE_MCP_HTML_DIR` to a folder of saved pages, or `BEHANCE_MCP_BACKEND=browser` (needs `npm install playwright-core`). With neither, expect `BLOCKED` from Behance. Details in [When Behance says no](#when-behance-says-no).
 
 <details open>
 <summary><b>Claude Code</b></summary>

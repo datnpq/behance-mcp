@@ -20,6 +20,11 @@ Chỉ đọc · không cần API key · không đăng nhập · lịch sự theo
 > [!NOTE]
 > **Không chính thức.** Không liên kết với Adobe hay Behance.
 
+> [!IMPORTANT]
+> **Cần biết trước khi cài.** Behance được ghi nhận là từ chối request tự động thông thường, nên backend mặc định nhiều khả năng trả `BLOCKED`. Trên thực tế, trang đến được server này là nhờ **trình duyệt trên máy bạn**: hoặc backend `browser` (thử nghiệm), hoặc trang bạn tự lưu. Xem [Khi Behance từ chối](#khi-behance-từ-chối).
+>
+> Vậy MCP để làm gì? **MCP là cách trợ lý gọi công cụ; trình duyệt chỉ là cách lấy trang về.** Phần việc của server này là mọi thứ sau khi có trang: biến trang Behance thành JSON có cấu trúc, đã kiểm tra, với nhịp độ lịch sự. Nếu trợ lý của bạn đã có sẵn công cụ trình duyệt và bạn chỉ cần xem nhanh một trang, có thể bạn không cần dự án này. Nếu bạn cần cùng một bộ trường dữ liệu sạch mỗi lần, đây là thứ dành cho bạn.
+
 ## Vì sao có dự án này
 
 Designer để những tác phẩm tốt nhất trên Behance, nhưng Behance không còn API công khai cho nhà phát triển mới và cũng không có MCP chính thức. Trợ lý AI chỉ còn cách đoán từ một đường link.
@@ -56,6 +61,8 @@ npm install
 npm run build
 npm run smoke   # kiểm tra offline
 ```
+
+Sau đó chọn cách đưa trang vào: đặt `BEHANCE_MCP_HTML_DIR` trỏ tới thư mục chứa trang đã lưu, hoặc `BEHANCE_MCP_BACKEND=browser` (cần `npm install playwright-core`). Không chọn cách nào thì nhiều khả năng gặp `BLOCKED`. Chi tiết ở [Khi Behance từ chối](#khi-behance-từ-chối).
 
 Claude Code:
 
