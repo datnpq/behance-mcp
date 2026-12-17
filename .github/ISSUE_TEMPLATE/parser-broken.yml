@@ -1,0 +1,26 @@
+name: A tool returns wrong or missing data
+description: Behance changed something, or a field is not being read
+labels: [parser]
+body:
+  - type: input
+    attributes: { label: Tool, placeholder: get_project }
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Where did the page come from?
+      options: [http backend, browser backend, parse_page with a page I saved]
+    validations: { required: true }
+  - type: input
+    attributes: { label: Error code (if any), placeholder: PARSE_ERROR }
+  - type: textarea
+    attributes:
+      label: What is wrong
+      description: Which field, what you expected, what you got.
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Output of inspect_page_state
+      description: Run it on the same page with a path such as "project.project" and depth 3. It shows key names and types only, no content. Please do not paste whole pages.
+      render: json
+  - type: input
+    attributes: { label: Date you saw this }

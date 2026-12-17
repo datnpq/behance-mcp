@@ -1,0 +1,75 @@
+{
+  "name": "behance-mcp",
+  "version": "0.1.0",
+  "description": "Community MCP server for exploring public Behance work: projects, profiles, moodboards, images and jobs. Unofficial, read-only, no API key.",
+  "type": "module",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "bin": {
+    "behance-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs",
+    "capture-fixture": "node scripts/capture-fixture.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "behance",
+    "design",
+    "portfolio",
+    "creative",
+    "inspiration",
+    "moodboard"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "mcpName": "io.github.datnpq/behance-mcp",
+  "peerDependencies": {
+    "playwright-core": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/datnpq/behance-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/datnpq/behance-mcp/issues"
+  },
+  "homepage": "https://github.com/datnpq/behance-mcp#readme"
+}

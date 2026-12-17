@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+# Pages saved for local parsing: never commit raw pages
+saved-pages/

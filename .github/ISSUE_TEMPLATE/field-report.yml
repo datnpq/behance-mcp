@@ -1,0 +1,18 @@
+name: Field report
+description: Tell us how the server behaved on real Behance pages (success or failure)
+labels: [field-report]
+body:
+  - type: dropdown
+    attributes:
+      label: Backend
+      options: [http, browser, parse_page only]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: What you tried and what happened
+      description: Tools used, roughly how many pages, error codes if any.
+    validations: { required: true }
+  - type: input
+    attributes: { label: Server version, OS, Node version }
+  - type: input
+    attributes: { label: Date }

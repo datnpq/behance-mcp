@@ -1,0 +1,21 @@
+name: Propose a tool or page type
+description: Search, jobs, moodboards, more fields...
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What should it return, and for whom is it useful?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Where is the data?
+      description: Attach an inspect_page_state outline of a page of that type. Proposals without one are hard to act on.
+      render: json
+  - type: checkboxes
+    attributes:
+      label: Ground rules
+      options:
+        - label: This needs no challenge solving, impersonation, forged tokens or login
+          required: true
+        - label: This is a lookup, not bulk collection
+          required: true
